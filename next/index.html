@@ -1194,7 +1194,7 @@ var STORE="kei-fieldsheet-next";   /* draft copy: its own storage, never the liv
 var $=function(id){ return document.getElementById(id); };
 /* App build. Bump on every version handed over, so a phone can be checked at a glance
    against the filename it came from. Separate from v1.15, which is the paper form. */
-var BUILD="34b-next";
+var BUILD="34c-next";
 var RECORD=!!BAKED;                 /* opened as a finished record, not the blank app */
 /* file_field_sheets.py opens the sheet as ...html#print to render the archive PDF.
    Headless Chrome never fires beforeprint, so the hi-res sketch has to be explicit. */
@@ -3256,6 +3256,8 @@ function buildFileFor(st,photos,sphotos,xph,vids){
 
   var html="<!doctype html>\n"+clone.outerHTML;
   var payload=JSON.parse(JSON.stringify(st));
+  /* every Can't line carries the sheet's one reason when it is sent (a line marked Can't after the reasons were typed had none) */
+  (payload.reqs||[]).forEach(function(r){ if(r&&r.no&&!r.on) r.why=String(payload.cantWhy||""); });
   payload.savedAt=new Date().toISOString();
   payload.build=BUILD;
   delete payload.qphotoIds;               /* IndexedDB keys mean nothing off this phone */

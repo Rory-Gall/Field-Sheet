@@ -4,7 +4,7 @@
 "use strict";
 /* the sender: one copy of the code that sends finished sheets, shared with the page */
 importScripts("sender.js");
-var CACHE = "kei-fieldsheet-b34b-next";
+var CACHE = "kei-fieldsheet-b34c-next";
 var ASSETS = [
   "./",
   "./index.html",
